@@ -120,13 +120,27 @@ def draw_category_chart(category_sales):
     fig.savefig("charts/sales_by_category.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+def draw_sales_histogram(sales_values):
+    fig, ax = plt.subplots(figsize=(8, 6))
+    ax.hist(sales_values, bins=20)
+    ax.set_title("Распределение продаж")
+    ax.set_xlabel("Продажи, долл.")
+    ax.set_ylabel("Количество строк")
+
+    fig.savefig("charts/sales_distribution.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main():
     rows = load_data()
 
     sales_values = []
+    
 
     for row in rows:
         sales_values.append(float(row["Sales"]))
+
+    draw_sales_histogram(sales_values)
 
     values = np.array(sales_values)
     average_value = values.mean()
