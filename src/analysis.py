@@ -64,6 +64,20 @@ def calculate_by_month(rows, column_name):
 
     return totals
 
+def calculate_by_region(rows, column_name):
+    totals = {}
+
+    for row in rows:
+        region = row["Region"]
+        number = float(row[column_name])
+
+        if region not in totals:
+            totals[region] = 0.0
+
+        totals[region] = totals[region] + number
+
+    return totals
+
 def main():
     rows = load_data()
 
@@ -102,6 +116,19 @@ def main():
             "Продажи:", round(month_sales[month], 2),
             "Прибыль:", round(month_profit[month], 2)
         )
+
+    region_sales = calculate_by_region(rows, "Sales")
+    region_profit = calculate_by_region(rows, "Profit")
+
+    print("Сравнение West и Central:")
+    print(
+        "West — продажи:", round(region_sales["West"], 2),
+        "прибыль:", round(region_profit["West"], 2)
+    )
+    print(
+        "Central — продажи:", round(region_sales["Central"], 2),
+        "прибыль:", round(region_profit["Central"], 2)
+    )
 
 if __name__ == "__main__":
     
