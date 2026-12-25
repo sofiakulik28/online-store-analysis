@@ -1,6 +1,6 @@
 from load_data import load_data
 import numpy as np
-
+import matplotlib.pyplot as plt
 
 def calculate_sum(rows, column_name):
     total = 0.0
@@ -83,6 +83,22 @@ def calculate_profit_margin(total_profit, total_sales):
     margin = total_profit / total_sales * 100
     return margin
 
+def draw_monthly_chart(months, month_sales):
+    sales_values = []
+
+    for month in months:
+        sales_values.append(month_sales[month])
+
+    fig, ax = plt.subplots()
+    ax.plot(months, sales_values, marker="o")
+    ax.set_title("Продажи по месяцам")
+    ax.set_xlabel("Месяц")
+    ax.set_ylabel("Продажи, долл.")
+    ax.tick_params(axis="x", rotation=60)
+
+    fig.savefig("charts/monthly_sales.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
 def main():
     rows = load_data()
 
@@ -143,6 +159,8 @@ def main():
     month_sales = calculate_by_month(rows, "Sales")
     month_profit = calculate_by_month(rows, "Profit")
     months = sorted(month_sales)
+
+    draw_monthly_chart(months, month_sales)
 
     print("Продажи и прибыль по месяцам:")
     for month in months:
