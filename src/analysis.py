@@ -43,6 +43,27 @@ def find_best_category(totals):
 
     return best_category
 
+def calculate_by_month(rows, column_name):
+    totals = {}
+
+    for row in rows:
+        date_parts = row["Order Date"].split("/")
+        month = date_parts[0]
+        year = date_parts[2]
+
+        if len(month) == 1:
+            month = "0" + month
+
+        year_month = year + "-" + month
+        number = float(row[column_name])
+
+        if year_month not in totals:
+            totals[year_month] = 0.0
+
+        totals[year_month] = totals[year_month] + number
+
+    return totals
+
 def main():
     rows = load_data()
 
@@ -70,6 +91,17 @@ def main():
 
     print("Категория с наибольшими продажами:", best_sales_category)
     print("Категория с наибольшей прибылью:", best_profit_category)
+    month_sales = calculate_by_month(rows, "Sales")
+    month_profit = calculate_by_month(rows, "Profit")
+    months = sorted(month_sales)
+
+    print("Продажи и прибыль по месяцам:")
+    for month in months:
+        print(
+            month,
+            "Продажи:", round(month_sales[month], 2),
+            "Прибыль:", round(month_profit[month], 2)
+        )
 
 if __name__ == "__main__":
     
