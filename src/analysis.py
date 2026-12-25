@@ -89,12 +89,15 @@ def draw_monthly_chart(months, month_sales):
     for month in months:
         sales_values.append(month_sales[month])
 
-    fig, ax = plt.subplots()
+    fig, ax = plt.subplots(figsize=(14, 6))
     ax.plot(months, sales_values, marker="o")
+    visible_months = months[::3]
+    visible_months.append(months[-1])
+    ax.set_xticks(visible_months)
     ax.set_title("Продажи по месяцам")
     ax.set_xlabel("Месяц")
     ax.set_ylabel("Продажи, долл.")
-    ax.tick_params(axis="x", rotation=60)
+    ax.tick_params(axis="x", rotation=45)
 
     fig.savefig("charts/monthly_sales.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
