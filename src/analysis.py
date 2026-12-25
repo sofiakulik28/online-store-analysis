@@ -1,4 +1,5 @@
 from load_data import load_data
+import numpy as np
 
 
 def calculate_sum(rows, column_name):
@@ -85,6 +86,34 @@ def calculate_profit_margin(total_profit, total_sales):
 def main():
     rows = load_data()
 
+    sales_values = []
+
+    for row in rows:
+        sales_values.append(float(row["Sales"]))
+
+    values = np.array(sales_values)
+    average_value = values.mean()
+    above_average = values[values > average_value]
+
+    print("Форма массива продаж:", values.shape)
+    print("Средние продажи:", round(average_value, 2))
+    print("Максимальные продажи:", round(values.max(), 2))
+    print("Значений выше среднего:", len(above_average))
+
+    table_rows = []
+
+    for row in rows:
+        table_rows.append([
+            float(row["Sales"]),
+            float(row["Profit"])
+        ])
+
+    table = np.array(table_rows)
+
+    print("Форма таблицы Sales и Profit:", table.shape)
+    print("Первые три строки таблицы:")
+    print(table[:3, :2])
+
     total_sales = calculate_sum(rows, "Sales")
     total_profit = calculate_sum(rows, "Profit")
     profit_margin = calculate_profit_margin(total_profit, total_sales)
@@ -135,7 +164,7 @@ def main():
         "Central — продажи:", round(region_sales["Central"], 2),
         "прибыль:", round(region_profit["Central"], 2)
     )
-    
+
     with open("results/answers.txt", "w", encoding="utf-8") as file:
         file.write("Строк в файле: " + str(len(rows)) + "\n")
         file.write("Общие продажи, долл.: " + str(round(total_sales, 2)) + "\n")
