@@ -130,9 +130,28 @@ def draw_sales_histogram(sales_values):
     fig.savefig("charts/sales_distribution.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+def draw_discount_profit_scatter(rows):
+    discount_values = []
+    profit_values = []
+
+    for row in rows:
+        discount_values.append(float(row["Discount"]))
+        profit_values.append(float(row["Profit"]))
+
+    fig, ax = plt.subplots(figsize=(8, 6))
+    ax.scatter(discount_values, profit_values)
+    ax.set_title("Связь скидки и прибыли")
+    ax.set_xlabel("Скидка")
+    ax.set_ylabel("Прибыль, долл.")
+
+    fig.savefig("charts/discount_vs_profit.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
 
 def main():
     rows = load_data()
+
+    draw_discount_profit_scatter(rows)
 
     sales_values = []
     
