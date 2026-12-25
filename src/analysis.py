@@ -102,6 +102,24 @@ def draw_monthly_chart(months, month_sales):
     fig.savefig("charts/monthly_sales.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+def draw_category_chart(category_sales):
+    categories = []
+    sales_values = []
+
+    for category in category_sales:
+        categories.append(category)
+        sales_values.append(category_sales[category])
+
+    fig, ax = plt.subplots(figsize=(8, 6))
+    ax.bar(categories, sales_values)
+    ax.set_ylim(bottom=0)
+    ax.set_title("Продажи по категориям")
+    ax.set_xlabel("Категория")
+    ax.set_ylabel("Продажи, долл.")
+
+    fig.savefig("charts/sales_by_category.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
 def main():
     rows = load_data()
 
@@ -139,6 +157,7 @@ def main():
     average_sales = calculate_average(rows, "Sales")
 
     category_sales = calculate_by_category(rows, "Sales")
+    draw_category_chart(category_sales)
     category_profit = calculate_by_category(rows, "Profit")
 
     best_sales_category = find_best_category(category_sales)
