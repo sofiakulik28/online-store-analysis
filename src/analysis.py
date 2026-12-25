@@ -135,6 +135,44 @@ def main():
         "Central — продажи:", round(region_sales["Central"], 2),
         "прибыль:", round(region_profit["Central"], 2)
     )
+    
+    with open("results/answers.txt", "w", encoding="utf-8") as file:
+        file.write("Строк в файле: " + str(len(rows)) + "\n")
+        file.write("Общие продажи, долл.: " + str(round(total_sales, 2)) + "\n")
+        file.write("Общая прибыль, долл.: " + str(round(total_profit, 2)) + "\n")
+        file.write("Средние продажи на строку CSV, долл.: " + str(round(average_sales, 2)) + "\n")
+        file.write("Доля прибыли в продажах, %: " + str(round(profit_margin, 2)) + "\n")
+        file.write("Лидер по продажам: " + best_sales_category + "\n")
+        file.write("Лидер по прибыли: " + best_profit_category + "\n")
+
+        file.write("\nПродажи и прибыль по категориям:\n")
+        for category in category_sales:
+            file.write(
+                category
+                + ": продажи " + str(round(category_sales[category], 2))
+                + ", прибыль " + str(round(category_profit[category], 2))
+                + "\n"
+            )
+
+        file.write("\nПродажи и прибыль по месяцам:\n")
+        for month in months:
+            file.write(
+                month
+                + ": продажи " + str(round(month_sales[month], 2))
+                + ", прибыль " + str(round(month_profit[month], 2))
+                + "\n"
+            )
+
+        file.write("\nСравнение West и Central:\n")
+        file.write(
+            "West: продажи " + str(round(region_sales["West"], 2))
+            + ", прибыль " + str(round(region_profit["West"], 2)) + "\n"
+        )
+        file.write(
+            "Central: продажи " + str(round(region_sales["Central"], 2))
+            + ", прибыль " + str(round(region_profit["Central"], 2)) + "\n"
+        )
+    
        
 if __name__ == "__main__":
     main()
