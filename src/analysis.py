@@ -78,11 +78,16 @@ def calculate_by_region(rows, column_name):
 
     return totals
 
+def calculate_profit_margin(total_profit, total_sales):
+    margin = total_profit / total_sales * 100
+    return margin
+
 def main():
     rows = load_data()
 
     total_sales = calculate_sum(rows, "Sales")
     total_profit = calculate_sum(rows, "Profit")
+    profit_margin = calculate_profit_margin(total_profit, total_sales)
     average_sales = calculate_average(rows, "Sales")
 
     category_sales = calculate_by_category(rows, "Sales")
@@ -94,6 +99,7 @@ def main():
     print("Общие продажи, долл.:", round(total_sales, 2))
     print("Общая прибыль, долл.:", round(total_profit, 2))
     print("Средние продажи на одну строку CSV, долл.:", round(average_sales, 2))
+    print("Доля прибыли в продажах, %:", round(profit_margin, 2))
 
     print("Продажи и прибыль по категориям:")
     for category in category_sales:
@@ -129,7 +135,6 @@ def main():
         "Central — продажи:", round(region_sales["Central"], 2),
         "прибыль:", round(region_profit["Central"], 2)
     )
-
+       
 if __name__ == "__main__":
-    
     main()
